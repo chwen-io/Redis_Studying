@@ -25,10 +25,9 @@ public class ShopTypeController {
     @Resource
     private IShopTypeService typeService;
 
+    //TODO 把这个功能加上缓存
     @GetMapping("list")
     public Result queryTypeList() {
-        List<ShopType> typeList = typeService
-                .query().orderByAsc("sort").list();
-        return Result.ok(typeList);
+        return typeService.queryList();
     }
 }
